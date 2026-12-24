@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <!-- Single source of truth for TargetFramework (.NET 9 now; upgrade path to .NET 10 kept clean). -->
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

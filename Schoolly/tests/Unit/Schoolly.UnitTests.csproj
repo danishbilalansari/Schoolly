@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BuildingBlocks\Schoolly.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Fees\Schoolly.Fees.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identity\Schoolly.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Exams\Schoolly.Exams.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Attendance\Schoolly.Attendance.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Communication\Schoolly.Communication.csproj" />
+    <ProjectReference Include="..\..\src\Modules\HrPayroll\Schoolly.HrPayroll.csproj" />
+    <ProjectReference Include="..\..\src\Modules\CampusOps\Schoolly.CampusOps.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Learning\Schoolly.Learning.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Analytics\Schoolly.Analytics.csproj" />
+  </ItemGroup>
+
+</Project>

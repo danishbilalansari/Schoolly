@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: schoolly-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-schoolly}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-schoolly_dev_change_me}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - schoolly_pgdata:/var/lib/postgresql/data
+      - ../school-management-saas-guides/database/school_saas_schema.sql:/docker-entrypoint-initdb.d/01_school_saas_schema.sql:ro
+      - ../school-management-saas-guides/database/seed_access_control.sql:/docker-entrypoint-initdb.d/02_seed_access_control.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-schoolly}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: schoolly-redis
+    ports:
+      - "${REDIS_PORT:-6380}:6379"
+    volumes:
+      - schoolly_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  schoolly_pgdata:
+  schoolly_redisdata:

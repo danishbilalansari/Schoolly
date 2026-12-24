@@ -1,0 +1,14 @@
+# Secrets & local environment
+.env
+*.user
+*.suo
+
+# .NET
+bin/
+obj/
+TestResults/
+
+# Node / Frontend
+web/node_modules/
+web/dist/
+web/.env.local

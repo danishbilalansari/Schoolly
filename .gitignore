@@ -1,0 +1,16 @@
+# Excluded folders & archives (not highlighted)
+/MultiTenant-master/
+/school-management-main/
+/MultiTenant-master.zip
+/school-management-main.zip
+
+# Build artifacts & secrets
+**/bin/
+**/obj/
+**/TestResults/
+**/node_modules/
+**/dist/
+**/.env
+**/.env.local
+**/*.user
+**/*.suo
